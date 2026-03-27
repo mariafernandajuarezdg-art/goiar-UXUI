@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área UX/UI — GOIAR</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f2f2f5;--bgc:#ffffff;--bgh:#ededf2;
+  --bd:rgba(0,0,0,0.08);--bdh:rgba(0,0,0,0.15);
+  --tx:#0f0f1a;--txm:#6a6a7e;--txd:#c8c8d8;
+  --purple:#1e40af;--purplebg:rgba(30,64,175,0.07);
+  --teal:#0f766e;--tealbg:rgba(15,118,110,0.07);
+  --blue:#1e40af;--bluebg:rgba(30,64,175,0.07);
+  --amber:#92400e;--amberbg:rgba(146,64,14,0.07);
+  --ok:#166534;--okbg:rgba(22,101,52,0.07);
+  --coral:#9f1239;--coralbg:rgba(159,18,57,0.07);
+  --slate:#334155;--slatebg:rgba(51,65,85,0.07);
+}
+body{background:var(--bg);color:var(--tx);font-family:'SF Pro Display','Helvetica Neue',system-ui,sans-serif;font-size:13px;line-height:1.5;height:100vh;overflow:hidden}
+.app{display:flex;height:100vh}
+
+/* ── NAV ── */
+.nav{width:200px;background:var(--bgc);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+.nav-logo{padding:16px 14px 13px;border-bottom:1px solid var(--bd)}
+.nl-brand{font-size:12px;font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.nl-sub{font-size:10px;color:var(--txm);margin-top:2px}
+.nav-links{flex:1;padding:8px 6px;overflow-y:auto}
+.nav-group{font-size:9px;font-weight:600;color:var(--txd);text-transform:uppercase;letter-spacing:.09em;padding:10px 10px 4px}
+.nb{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border-radius:7px;border:none;background:transparent;color:var(--txm);font-size:12px;cursor:pointer;text-align:left;font-family:inherit;transition:all .12s;margin-bottom:1px}
+.nb:hover{background:rgba(0,0,0,0.04);color:var(--tx)}
+.nb.on{background:var(--purplebg);color:var(--purple)}
+.nb .ico{font-size:11px;width:14px;text-align:center;flex-shrink:0}
+.nav-foot{padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:6px;align-items:center}
+.nav-av{width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.naf{background:rgba(30,64,175,.1);color:var(--purple)}
+.nam{background:rgba(15,118,110,.1);color:var(--teal)}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;padding:22px 26px}
+.page{max-width:880px;margin:0 auto;display:none}
+.page.on{display:block}
+.ph{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+.ph h1{font-size:18px;font-weight:500;color:var(--tx)}
+.ph p{font-size:11px;color:var(--txm);margin-top:3px}
+
+/* ── LAYOUT ── */
+.card{background:var(--bgc);border:1px solid var(--bd);border-radius:11px;padding:14px}
+.card-accent{border-left:3px solid;border-radius:0 11px 11px 0}
+.inner{background:rgba(0,0,0,.025);border-radius:8px;padding:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.mb10{margin-bottom:10px}
+.mb12{margin-bottom:12px}
+.mb14{margin-bottom:14px}
+.row{display:flex;align-items:center;gap:8px}
+.f1{flex:1}
+.sep{border-bottom:1px solid var(--bd);margin:9px 0}
+
+/* ── KPI ── */
+.kpi{background:var(--bgc);border:1px solid var(--bd);border-radius:10px;padding:14px;text-align:center}
+.kpi-l{font-size:9px;color:var(--txm);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.kpi-v{font-size:24px;font-weight:600;line-height:1}
+.kpi-s{font-size:10px;color:var(--txm);margin-top:4px}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:9px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.bp{background:var(--purplebg);color:var(--purple);border-color:rgba(30,64,175,.18)}
+.bt{background:var(--tealbg);color:var(--teal);border-color:rgba(15,118,110,.18)}
+.bb{background:var(--bluebg);color:var(--blue);border-color:rgba(30,64,175,.18)}
+.ba{background:var(--amberbg);color:var(--amber);border-color:rgba(146,64,14,.18)}
+.bok{background:var(--okbg);color:var(--ok);border-color:rgba(22,101,52,.18)}
+.bc{background:var(--coralbg);color:var(--coral);border-color:rgba(159,18,57,.18)}
+.bx{background:rgba(0,0,0,.04);color:var(--txm);border-color:var(--bd)}
+.bs{background:var(--slatebg);color:var(--slate);border-color:rgba(51,65,85,.18)}
+
+/* ── UTIL ── */
+.sl{font-size:9px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.09em;margin-bottom:9px}
+.ssec{font-size:9px;font-weight:600;color:var(--txd);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.dot{width:6px;height:6px;border-radius:99px;flex-shrink:0}
+.bar-w{background:rgba(0,0,0,.07);border-radius:99px;overflow:hidden}
+.bar-f{border-radius:99px}
+.rtag{font-size:10px;padding:3px 9px;border-radius:20px;display:inline-flex;font-weight:500;margin:2px;border:1px solid transparent}
+
+/* ── OWNER AVATARS ── */
+.soa{width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0}
+.soaf{background:rgba(30,64,175,.1);color:var(--purple)}
+.soam{background:rgba(15,118,110,.1);color:var(--teal)}
+.sec-ow{display:flex;gap:3px}
+.oa{width:14px;height:14px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0}
+.oaf{background:rgba(30,64,175,.1);color:var(--purple)}
+.oam{background:rgba(15,118,110,.1);color:var(--teal)}
+.owners{display:flex;gap:2px;margin-left:auto;padding-left:8px;flex-shrink:0}
+
+/* ── FILTER BAR ── */
+.fbar{display:flex;gap:5px;align-items:center;margin-bottom:12px;padding:8px 12px;background:var(--bgc);border:1px solid var(--bd);border-radius:9px;flex-wrap:wrap}
+.fbar .fl{font-size:10px;color:var(--txm);margin-right:3px}
+.fbtn{padding:4px 13px;border-radius:20px;border:1px solid var(--bd);background:transparent;font-size:11px;font-weight:500;color:var(--txm);cursor:pointer;font-family:inherit;transition:all .12s}
+.fbtn:hover{border-color:var(--bdh);color:var(--tx)}
+.fbtn.fb.on{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18);color:var(--tx)}
+.fbtn.ff.on{background:var(--purplebg);border-color:rgba(30,64,175,.25);color:var(--purple)}
+.fbtn.fm.on{background:var(--tealbg);border-color:rgba(15,118,110,.25);color:var(--teal)}
+
+/* ── SCOPE ITEMS ── */
+.si{font-size:11px;color:var(--txm);padding:5px 0;border-bottom:1px solid rgba(0,0,0,.04);display:flex;align-items:flex-start;gap:7px;line-height:1.4}
+.si:last-child{border-bottom:none}
+.si .ic{font-size:8px;color:rgba(0,0,0,.14);flex-shrink:0;margin-top:3px}
+.si.hi{display:none}
+
+/* ── TASK ITEMS (equipo) ── */
+.ti{font-size:11px;color:var(--txm);padding:4px 0;border-bottom:1px solid rgba(0,0,0,.04);display:flex;align-items:flex-start;gap:7px;line-height:1.4}
+.ti:last-child{border-bottom:none}
+.ti::before{content:'';width:4px;height:4px;border-radius:99px;background:#ccc;flex-shrink:0;margin-top:5px}
+.ti.hi{display:none}
+
+/* ── SLIDE ── */
+.slide-label{font-size:9px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.slide-title{font-size:18px;font-weight:500;color:var(--tx);line-height:1.3;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ════ NAV ════ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nl-brand">&#10022; Área UX/UI</div>
+    <div class="nl-sub">GOIAR — Informe para Gerencia</div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-group">General</div>
+    <button class="nb on" onclick="go('resumen')" id="nb-resumen"><span class="ico">◼</span>Resumen ejecutivo</button>
+    <button class="nb" onclick="go('presentacion')" id="nb-presentacion"><span class="ico">&#9654;</span>Presentación</button>
+
+    <div class="nav-group">Producto interno</div>
+    <button class="nb" onclick="go('producto')" id="nb-producto"><span class="ico">&#9670;</span>Suite Gonnectia</button>
+    <button class="nb" onclick="go('transversal')" id="nb-transversal"><span class="ico">&#8764;</span>Transversal</button>
+
+    <div class="nav-group">Clientes externos</div>
+    <button class="nb" onclick="go('ldc')" id="nb-ldc"><span class="ico">&#9632;</span>LDC</button>
+    <button class="nb" onclick="go('goiar')" id="nb-goiar"><span class="ico">&#9632;</span>GOIAR</button>
+    <button class="nb" onclick="go('preventa')" id="nb-preventa"><span class="ico">&#9632;</span>PreVenta</button>
+
+    <div class="nav-group">Equipo</div>
+    <button class="nb" onclick="go('equipo')" id="nb-equipo"><span class="ico">&#9711;</span>Equipo</button>
+  </div>
+  <div class="nav-foot">
+    <div class="nav-av naf">F</div>
+    <div class="nav-av nam">M</div>
+    <span style="font-size:10px;color:var(--txm)">Fer · Marci</span>
+  </div>
+</nav>
+
+<!-- ════ MAIN ════ -->
+<main class="main">
+
+<!-- ══ RESUMEN EJECUTIVO ══ -->
+<div class="page on" id="pg-resumen">
+  <div class="ph">
+    <h1>Resumen ejecutivo</h1>
+    <p>Estado del área UX/UI — alcance, impacto y equipo</p>
+  </div>
+
+  <div class="g4 mb14">
+    <div class="kpi"><div class="kpi-l">Proyectos activos</div><div class="kpi-v" style="color:var(--purple)">12</div><div class="kpi-s">productos y clientes</div></div>
+    <div class="kpi"><div class="kpi-l">Clientes externos</div><div class="kpi-v" style="color:var(--teal)">1</div><div class="kpi-s">LDC</div></div>
+    <div class="kpi"><div class="kpi-l">Equipo</div><div class="kpi-v" style="color:var(--blue)">2</div><div class="kpi-s">Lead + Senior UX/UI</div></div>
+    <div class="kpi"><div class="kpi-l">Frentes de trabajo</div><div class="kpi-v" style="color:var(--amber)">8</div><div class="kpi-s">producto, ops, mkt, AI</div></div>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sl">Qué hace el área UX/UI</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:rgba(0,0,0,.025);border-radius:8px;padding:10px 12px;border-left:3px solid var(--purple)">
+          <div style="font-size:12px;font-weight:500;color:var(--tx);margin-bottom:2px">Diseño de producto</div>
+          <div style="font-size:11px;color:var(--txm)">Flujos end-to-end, interfaces escalables, Design System, accesibilidad y responsive</div>
+        </div>
+        <div style="background:rgba(0,0,0,.025);border-radius:8px;padding:10px 12px;border-left:3px solid var(--teal)">
+          <div style="font-size:12px;font-weight:500;color:var(--tx);margin-bottom:2px">Definición y validación</div>
+          <div style="font-size:11px;color:var(--txm)">Discovery, GAP analysis, benchmark, testing con usuarios, historias de usuario</div>
+        </div>
+        <div style="background:rgba(0,0,0,.025);border-radius:8px;padding:10px 12px;border-left:3px solid var(--blue)">
+          <div style="font-size:12px;font-weight:500;color:var(--tx);margin-bottom:2px">AI & automatización</div>
+          <div style="font-size:11px;color:var(--txm)">FigmaMake + Claude para demos, prototipos y automatización de correcciones desde Jira</div>
+        </div>
+        <div style="background:rgba(0,0,0,.025);border-radius:8px;padding:10px 12px;border-left:3px solid var(--amber)">
+          <div style="font-size:12px;font-weight:500;color:var(--tx);margin-bottom:2px">Análisis y métricas</div>
+          <div style="font-size:11px;color:var(--txm)">Rage clicks, dead clicks, abandono, conversión — insights accionables para negocio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sl">Impacto directo en el negocio</div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px">
+        <div class="row"><div class="dot" style="background:var(--ok)"></div><span style="font-size:11px;color:var(--tx)">Reducción de errores de usuario y fricción operativa</span></div>
+        <div class="row"><div class="dot" style="background:var(--ok)"></div><span style="font-size:11px;color:var(--tx)">Mejora en conversión de flujos clave</span></div>
+        <div class="row"><div class="dot" style="background:var(--ok)"></div><span style="font-size:11px;color:var(--tx)">Menor retrabajo de desarrollo = menor costo</span></div>
+        <div class="row"><div class="dot" style="background:var(--ok)"></div><span style="font-size:11px;color:var(--tx)">Validación de soluciones antes de implementar</span></div>
+        <div class="row"><div class="dot" style="background:var(--ok)"></div><span style="font-size:11px;color:var(--tx)">Toma de decisiones basada en datos reales</span></div>
+      </div>
+      <div style="background:var(--purplebg);border:1px solid rgba(30,64,175,.14);border-radius:9px;padding:11px 13px">
+        <p style="font-size:12px;color:var(--purple);font-weight:500;line-height:1.5">UX/UI no es soporte.<br>Es un acelerador de negocio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sl">Suite Gonnectia &amp; clientes</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div class="row" style="padding:7px 10px;background:rgba(0,0,0,.025);border-radius:8px"><div class="dot" style="background:var(--purple)"></div><span style="font-size:12px;font-weight:500">Suite Gonnectia</span><div class="f1"></div><span class="badge bp">Producto propio</span></div>
+        <div class="row" style="padding:7px 10px;background:rgba(0,0,0,.025);border-radius:8px"><div class="dot" style="background:var(--teal)"></div><span style="font-size:12px;font-weight:500">LDC</span><div class="f1"></div><span class="badge bt">Cliente externo</span></div>
+        <div class="row" style="padding:7px 10px;background:rgba(0,0,0,.025);border-radius:8px"><div class="dot" style="background:var(--blue)"></div><span style="font-size:12px;font-weight:500">GOIAR</span><div class="f1"></div><span class="badge bb">Empresa</span></div>
+        <div class="row" style="padding:7px 10px;background:rgba(0,0,0,.025);border-radius:8px"><div class="dot" style="background:var(--amber)"></div><span style="font-size:12px;font-weight:500">PreVenta</span><div class="f1"></div><span class="badge ba">Comercial</span></div>
+        <div class="row" style="padding:7px 10px;background:rgba(0,0,0,.025);border-radius:8px"><div class="dot" style="background:var(--ok)"></div><span style="font-size:12px;font-weight:500">AI & FigmaMake</span><div class="f1"></div><span class="badge bok">Transversal</span></div>
+        <div class="row" style="padding:7px 10px;background:rgba(0,0,0,.025);border-radius:8px"><div class="dot" style="background:var(--slate)"></div><span style="font-size:12px;font-weight:500">MKT & Comercial</span><div class="f1"></div><span class="badge bs">Soporte</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sl">Distribución del trabajo (estimada)</div>
+      <div style="position:relative;height:160px;margin-bottom:14px">
+        <canvas id="distChart"></canvas>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 14px">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txm)"><span style="width:9px;height:9px;border-radius:2px;background:#93c5fd;flex-shrink:0"></span>Diseño Gonnectia 34%</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txm)"><span style="width:9px;height:9px;border-radius:2px;background:#5eead4;flex-shrink:0"></span>Operativo / QA 20%</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txm)"><span style="width:9px;height:9px;border-radius:2px;background:#93c5fd;flex-shrink:0"></span>LDC 24%</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txm)"><span style="width:9px;height:9px;border-radius:2px;background:#fcd34d;flex-shrink:0"></span>AI &amp; FigmaMake 12%</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txm)"><span style="width:9px;height:9px;border-radius:2px;background:#86efac;flex-shrink:0"></span>PreVenta &amp; MKT 10%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sl">Stack y herramientas del área</div>
+    <div class="row" style="flex-wrap:wrap;gap:5px">
+      <span class="rtag bp">Figma</span><span class="rtag bp">FigmaMake</span><span class="rtag bb">Claude AI</span><span class="rtag bb">Jira</span><span class="rtag bt">Benchmark</span><span class="rtag bt">User Testing</span><span class="rtag ba">Card Sorting</span><span class="rtag ba">Design System</span><span class="rtag bok">Prototipos navegables</span><span class="rtag bok">QA Design</span><span class="rtag bc">Accesibilidad</span><span class="rtag bs">Clarity / Hotjar</span><span class="rtag bx">Wireframes HF</span><span class="rtag bx">Brochures</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUITE GO DIGITAL ══ -->
+<div class="page" id="pg-producto">
+  <div class="ph">
+    <h1>Suite Gonnectia</h1>
+    <p>Producto interno — Gonnectia B2C · B2B · GoCollect · BackOffice</p>
+  </div>
+
+  <div class="fbar" id="fb-producto">
+    <span class="fl">Responsable:</span>
+    <button class="fbtn fb on" onclick="filt('producto','both',this)">Fer &amp; Marci</button>
+    <button class="fbtn ff" onclick="filt('producto','fer',this)">Solo Fer</button>
+    <button class="fbtn fm" onclick="filt('producto','marci',this)">Solo Marci</button>
+  </div>
+
+  <div class="card mb12">
+    <div class="sl">Componentes de la suite</div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px">
+      <span class="badge bp">Gonnectia B2C</span><span class="badge bt">Gonnectia B2B</span><span class="badge bb">GoCollect</span><span class="badge bx">Landing autoadministrable (próx)</span><span class="badge bx">Assets MKT (próx)</span><span class="badge bx">Métricas con AI (próx)</span>
+    </div>
+    <p style="font-size:11px;color:var(--txm);line-height:1.6">Solución integral que se ofrece a cada cliente. UX/UI diseña, evoluciona y escala toda la suite en Figma y FigmaMake, asegurando coherencia, calidad y alineación con el negocio.</p>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--purple)"></div><b style="font-size:12.5px">Gonnectia B2C</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Actualizar pantallas existentes en Figma</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Nuevos flujos: adquirencia y otros</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Llevar actualizaciones a PreVenta y clientes</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Crear BackOffice B2C en Figma</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Llevar pantallas de BO a PreVenta y clientes</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Demo B2C + BO en FigmaMake</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--teal)"></div><b style="font-size:12.5px">Gonnectia B2B</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Nuevos flujos: adquirencia, carga masiva, pagos de servicios</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Servicios internacionales y otros flujos</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Llevar actualizaciones a PreVenta y clientes</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>BackOffice B2B en Figma</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Llevar pantallas de BO a PreVenta y clientes</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Demo B2B + BO en FigmaMake</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Análisis y rediseño: Mi perfil, Config, Colaboradores, Entidades, Usuarios</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--blue)"></div><b style="font-size:12.5px">GoCollect</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Actualizar pantallas de Recaudación para B2C</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Completar flujo de Recaudación para Empresas</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Vincular Recaudación con módulo de Pagos</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+    </div>
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--amber)"></div><b style="font-size:12.5px">Operativo diario</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Ajustes, cambios y nuevos features (QA, AF, PM, Devs)</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>QA Design: detección de errores e inconsistencias</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Actualizar arquitectura de la información por producto</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Propuestas de mejora continua</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--coral)"></div><b style="font-size:12.5px">Clientes de producto & GAP</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Aplicar manual de marca del cliente en Figma</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>GAP analysis con cliente y PM</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Benchmark + AI para rapid-prototyping de flujos</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Testing con usuarios y volcado a Figma</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--ok)"></div><b style="font-size:12.5px">Entrevistas con usuarios</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Participación en reuniones iniciales con el cliente</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Diseño de flujos acordes a necesidades detectadas</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Cierre de servicio + entrevistas F&amp;Family con usuarios</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Detección de bugs y propuestas de mejora desde el usuario</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRANSVERSAL ══ -->
+<div class="page" id="pg-transversal">
+  <div class="ph">
+    <h1>Trabajo transversal</h1>
+    <p>AI · Benchmark · Marketing · Comercial — impacta todos los proyectos</p>
+  </div>
+
+  <div class="fbar" id="fb-transversal">
+    <span class="fl">Responsable:</span>
+    <button class="fbtn fb on" onclick="filt('transversal','both',this)">Fer &amp; Marci</button>
+    <button class="fbtn ff" onclick="filt('transversal','fer',this)">Solo Fer</button>
+    <button class="fbtn fm" onclick="filt('transversal','marci',this)">Solo Marci</button>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--blue)"></div><b style="font-size:12.5px">Inteligencia Artificial</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Flujos en FigmaMake vinculados con Claude</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>BackOffice de productos en FigmaMake</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Demos con autogestión rápida para clientes</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Automatización de HU desde Jira a prototipos FigmaMake</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Correcciones ágiles para cliente, demo y desarrolladores</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--teal)"></div><b style="font-size:12.5px">Benchmark</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Análisis de competencia por cada nueva funcionalidad</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Comprensión de cómo otras herramientas lo resuelven</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Documentación, compartido y prototipado de referencias</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--ok)"></div><b style="font-size:12.5px">MKT — Landings</b><div class="f1"></div><div class="sec-ow"><div class="soa soaf">F</div><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Landing page completa por cada producto</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Sublandings por funcionalidad y tipo de cliente</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Diferentes landings orientadas a campañas de MKT</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Diseño aplicado a clientes automatizado</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Seguimiento, análisis y ajustes de métricas</span><div class="owners"><div class="oa oam">M</div></div></div>
+    </div>
+    <div class="card">
+      <div class="row mb12"><div class="dot" style="background:var(--amber)"></div><b style="font-size:12.5px">Comercial</b><div class="f1"></div><div class="sec-ow"><div class="soa soam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Análisis de potenciales clientes junto al área comercial</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Evaluación de nuevas verticales y necesidades del mercado</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Propuestas y plataformas de comunicación por prospecto</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Análisis y ajuste de campañas en curso</span><div class="owners"><div class="oa oam">M</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LDC ══ -->
+<div class="page" id="pg-ldc">
+  <div class="ph">
+    <h1>LDC</h1>
+    <p>Cliente externo — Portal complejo · QA · Rediseño · Métricas</p>
+  </div>
+
+  <div class="fbar" id="fb-ldc">
+    <span class="fl">Responsable:</span>
+    <button class="fbtn fb on" onclick="filt('ldc','both',this)">Fer &amp; Marci</button>
+    <button class="fbtn ff" onclick="filt('ldc','fer',this)">Solo Fer</button>
+    <button class="fbtn fm" onclick="filt('ldc','marci',this)">Solo Marci</button>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sl">Operativo</div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Analizar pedido, proponer y realizar wireframes HF</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>QA Design: navegación por todo el portal, por rol y país</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Detección de errores, inconsistencias y propuestas de mejora</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Informe mensual de Accesibilidad</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sl">Estratégico</div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Rediseño de look &amp; feel</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Ajustes de Design System</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Rediseño de arquitectura de información + card sorting</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Benchmark competitivo documentado</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Entrevistas previas al rediseño de arquitectura</span><div class="owners"><div class="oa oam">M</div></div></div>
+    </div>
+  </div>
+
+  <div class="g3 mb12">
+    <div class="card">
+      <div class="sl">Informes periódicos</div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Accesibilidad — mensual</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Métricas — bimestral</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Trabajo &amp; propuestas — trimestral</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sl">Reuniones</div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>1 mensual con PMs</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>2 semanales con Analistas Funcionales</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>1 semanal con Devs Neoris</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Diario operativo</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sl">Entregables clave</div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Propuestas de mejora de accesibilidad</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Benchmark documentado y prototipado</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Informe trimestral de trabajo</span><div class="owners"><div class="oa oaf">F</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GOIAR ══ -->
+<div class="page" id="pg-goiar">
+  <div class="ph">
+    <h1>GOIAR</h1>
+    <p>Empresa — Diseño web · Branding · RRSS · Operativo</p>
+  </div>
+
+  <div class="fbar" id="fb-goiar">
+    <span class="fl">Responsable:</span>
+    <button class="fbtn fb on" onclick="filt('goiar','both',this)">Fer &amp; Marci</button>
+    <button class="fbtn ff" onclick="filt('goiar','fer',this)">Solo Fer</button>
+    <button class="fbtn fm" onclick="filt('goiar','marci',this)">Solo Marci</button>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sl">Diseño y comunicación</div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Diseño de sitio web</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>Rediseño de brochure (GOIAR + Producto)</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div class="si" data-o="marci"><span class="ic">&#9670;</span><span>Assets para redes sociales</span><div class="owners"><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Operativo continuo</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sl">AI & capacitación</div>
+      <div class="si" data-o="fer"><span class="ic">&#9670;</span><span>BizzaAI Session 01 — El uso de la AI en UX/UI</span><div class="owners"><div class="oa oaf">F</div></div></div>
+      <div style="margin-top:10px;padding:10px 12px;background:var(--purplebg);border-radius:8px;border:1px solid rgba(30,64,175,.12)">
+        <p style="font-size:11px;color:var(--purple);line-height:1.5">Sesión de capacitación interna orientada a mostrar cómo la AI puede potenciar el área de UX/UI en procesos de diseño, prototipos y automatización.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PREVENTA ══ -->
+<div class="page" id="pg-preventa">
+  <div class="ph">
+    <h1>PreVenta</h1>
+    <p>Nuevos clientes — Prototipos navegables personalizados · Demos · Brochures</p>
+  </div>
+
+  <div class="fbar" id="fb-preventa">
+    <span class="fl">Responsable:</span>
+    <button class="fbtn fb on" onclick="filt('preventa','both',this)">Fer &amp; Marci</button>
+    <button class="fbtn ff" onclick="filt('preventa','fer',this)">Solo Fer</button>
+    <button class="fbtn fm" onclick="filt('preventa','marci',this)">Solo Marci</button>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="sl">Proceso de PreVenta</div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Al surgir un nuevo prospecto se crea un prototipo navegable personalizado</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>Presentado como DEMO en la siguiente reunión comercial</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+      <div class="si" data-o="both"><span class="ic">&#9670;</span><span>El cliente recibe brochure del producto junto al prototipo</span><div class="owners"><div class="oa oaf">F</div><div class="oa oam">M</div></div></div>
+    </div>
+    <div class="card">
+      <div class="sl">Tiempo y alcance</div>
+      <div style="background:var(--okbg);border:1px solid rgba(22,101,52,.14);border-radius:9px;padding:13px;margin-bottom:10px">
+        <div style="font-size:22px;font-weight:700;color:var(--ok);line-height:1">24–48hs</div>
+        <div style="font-size:11px;color:var(--txm);margin-top:3px">tiempo de respuesta desde el pedido</div>
+      </div>
+      <div style="font-size:11px;color:var(--txm);line-height:1.6">Prototipo navegable + brochure personalizado. El objetivo es que el cliente pueda ver el producto con su identidad antes de cerrar el contrato.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EQUIPO ══ -->
+<div class="page" id="pg-equipo">
+  <div class="ph">
+    <h1>Equipo</h1>
+    <p>Roles, foco y distribución de responsabilidades</p>
+  </div>
+
+  <div class="fbar" id="fb-equipo">
+    <span class="fl">Ver responsabilidades de:</span>
+    <button class="fbtn fb on" onclick="filt('equipo','both',this)">Fer &amp; Marci</button>
+    <button class="fbtn ff" onclick="filt('equipo','fer',this)">Solo Fer</button>
+    <button class="fbtn fm" onclick="filt('equipo','marci',this)">Solo Marci</button>
+  </div>
+
+  <div class="g2 mb12">
+    <div class="card">
+      <div class="row" style="gap:10px;margin-bottom:14px">
+        <div style="width:42px;height:42px;border-radius:99px;background:var(--purplebg);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">F</div>
+        <div><div style="font-size:14px;font-weight:500">Fer</div><div style="font-size:11px;color:var(--purple)">UX/UI Lead AI</div></div>
+      </div>
+      <div class="sl">Foco estratégico</div>
+      <div class="ti" data-o="fer">Estrategia, visión y arquitectura del área</div>
+      <div class="ti" data-o="fer">Dirección de producto: B2C, B2B, GoCollect</div>
+      <div class="ti" data-o="fer">Nuevos flujos B2B (adquirencia, pagos, internacionales)</div>
+      <div class="ti" data-o="fer">QA Design y actualización de arquitectura de información</div>
+      <div class="ti" data-o="fer">FigmaMake + Claude: flujos y automatización desde Jira</div>
+      <div class="ti" data-o="fer">GAP analysis + entrevistas con usuarios (F&amp;Family)</div>
+      <div class="ti" data-o="fer">PreVenta: prototipos navegables en 24–48hs</div>
+      <div class="ti" data-o="fer">Landings estratégicas por producto y vertical</div>
+      <div class="ti" data-o="fer">Benchmark por funcionalidad</div>
+      <div class="ti" data-o="fer">GOIAR: brochure, sitio web + BizzaAI Session 01</div>
+      <div class="ti" data-o="fer">LDC: rediseño look&amp;feel + informe trimestral</div>
+      <div class="sep"></div>
+      <div class="row" style="flex-wrap:wrap;gap:4px">
+        <span class="badge bp">Figma</span><span class="badge bp">FigmaMake</span><span class="badge bb">Claude AI</span><span class="badge bt">Estrategia UX</span><span class="badge bc">QA Design</span><span class="badge ba">PreVenta</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="gap:10px;margin-bottom:14px">
+        <div style="width:42px;height:42px;border-radius:99px;background:var(--tealbg);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700">M</div>
+        <div><div style="font-size:14px;font-weight:500">Marci</div><div style="font-size:11px;color:var(--teal)">Senior UX/UI AI</div></div>
+      </div>
+      <div class="sl">Foco de ejecución</div>
+      <div class="ti" data-o="marci">Actualización de pantallas B2C y llevar a PreVenta</div>
+      <div class="ti" data-o="marci">BackOffice de productos en FigmaMake</div>
+      <div class="ti" data-o="marci">LDC: operativo diario, wireframes HF y QA Design</div>
+      <div class="ti" data-o="marci">LDC: Design System, benchmark y entrevistas de arquitectura</div>
+      <div class="ti" data-o="marci">Diseño aplicado a clientes automatizado (MKT)</div>
+      <div class="ti" data-o="marci">Seguimiento de métricas y campañas comerciales</div>
+      <div class="ti" data-o="marci">GOIAR: assets para redes sociales + sitio web</div>
+      <div class="ti" data-o="marci">Benchmark: documentación y prototipado de referencias</div>
+      <div class="sep"></div>
+      <div class="row" style="flex-wrap:wrap;gap:4px">
+        <span class="badge bt">Figma</span><span class="badge bt">FigmaMake</span><span class="badge bb">QA Design</span><span class="badge ba">Benchmark</span><span class="badge bok">Design System</span><span class="badge bx">MKT</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sl">Trabajo compartido — Fer &amp; Marci</div>
+    <div class="g3" style="gap:8px">
+      <div class="inner">
+        <div class="ssec">Producto</div>
+        <div class="ti" data-o="both">Operativo diario (bugs, ajustes, features)</div>
+        <div class="ti" data-o="both">GoCollect Recaudación</div>
+        <div class="ti" data-o="both">BackOffice B2C y B2B en Figma</div>
+        <div class="ti" data-o="both">Suite Gonnectia completa</div>
+      </div>
+      <div class="inner">
+        <div class="ssec">Clientes</div>
+        <div class="ti" data-o="both">GOIAR — sitio web + operativo</div>
+        <div class="ti" data-o="both">LDC — QA Design e informes</div>
+        <div class="ti" data-o="both">PreVenta — prototipos y brochures</div>
+        <div class="ti" data-o="both">Marca aplicada en Figma por cliente</div>
+      </div>
+      <div class="inner">
+        <div class="ssec">Transversal</div>
+        <div class="ti" data-o="both">Benchmark: documentación y prototipado</div>
+        <div class="ti" data-o="both">Demos con autogestión (FigmaMake)</div>
+        <div class="ti" data-o="both">LDC: arquitectura + card sorting</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRESENTACIÓN ══ -->
+<div class="page" id="pg-presentacion">
+  <div class="ph">
+    <h1>Presentación ejecutiva</h1>
+    <p>UX/UI como motor de negocio — 11 slides para Gerencia · Navegar con ← → o teclado</p>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+    <button class="fbtn fb on" id="btn-prev" onclick="goSlide(-1)" style="padding:5px 18px;font-size:14px">&#8592;</button>
+    <div style="flex:1;background:var(--bgc);border:1px solid var(--bd);border-radius:9px;padding:7px 14px;display:flex;align-items:center;justify-content:space-between">
+      <span style="font-size:11px;color:var(--txm)">Slide <b id="slide-num" style="color:var(--tx)">1</b> de 11</span>
+      <div id="slide-dots" style="display:flex;gap:5px"></div>
+    </div>
+    <button class="fbtn fb on" id="btn-next" onclick="goSlide(1)" style="padding:5px 18px;font-size:14px">&#8594;</button>
+  </div>
+  <div id="slide-wrap"></div>
+</div>
+
+</main>
+</div>
+
+<script>
+/* ── NAVIGATION ── */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  document.getElementById('nb-'+id).classList.add('on');
+  if(id==='presentacion'){curSlide=0;renderSlide();}
+}
+
+/* ── FILTER ── */
+function filt(page,mode,btn){
+  document.getElementById('fb-'+page).querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('pg-'+page).querySelectorAll('[data-o]').forEach(el=>{
+    const o=el.dataset.o;
+    const show=mode==='both'||o===mode||(mode==='fer'&&o==='both')||(mode==='marci'&&o==='both');
+    el.classList.toggle('hi',!show);
+  });
+}
+
+/* ── SLIDES ── */
+const C={p:'var(--purple)',t:'var(--teal)',b:'var(--blue)',a:'var(--amber)',ok:'var(--ok)',c:'var(--coral)',s:'var(--slate)'};
+
+const SLIDES=[
+{tag:'Portada',render:()=>`
+  <div style="min-height:450px;background:var(--bgc);border:1px solid var(--bd);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 48px;gap:18px">
+    <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)">GOIAR — Área UX/UI</div>
+    <h2 style="font-size:30px;font-weight:600;color:var(--tx);line-height:1.2;max-width:520px">UX/UI como motor<br>de negocio</h2>
+    <p style="font-size:13px;color:var(--txm);max-width:380px">Estado actual, impacto estratégico y roadmap del área</p>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <div style="padding:6px 16px;border-radius:20px;background:var(--purplebg);border:1px solid rgba(30,64,175,.15);color:var(--purple);font-size:11px;font-weight:500">Fer — UX/UI Lead AI</div>
+      <div style="padding:6px 16px;border-radius:20px;background:var(--tealbg);border:1px solid rgba(15,118,110,.15);color:var(--teal);font-size:11px;font-weight:500">Marci — Senior UX/UI AI</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px;width:100%;max-width:520px">
+      ${[['12','Proyectos activos','var(--purple)'],['1','Cliente externo','var(--teal)'],['2','Equipo UX','var(--blue)'],['8','Frentes de trabajo','var(--amber)']].map(([v,l,c])=>`
+      <div style="background:rgba(0,0,0,.025);border-radius:10px;padding:12px 8px;text-align:center">
+        <div style="font-size:22px;font-weight:700;color:${c};line-height:1">${v}</div>
+        <div style="font-size:10px;color:var(--txm);margin-top:4px;line-height:1.3">${l}</div>
+      </div>`).join('')}
+    </div>
+  </div>`
+},
+{tag:'Contexto',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Contexto</div>
+    <div class="slide-title">¿Por qué importa UX/UI?</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:20px">Los productos digitales definen la experiencia del cliente y el resultado del negocio</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${[['Los productos digitales definen la experiencia del cliente',C.p],['Las decisiones de diseño impactan conversión, eficiencia y costos',C.t],['UX/UI evoluciona hacia un rol estratégico en la organización',C.b],['Diseñamos cómo funciona el negocio en el mundo digital',C.a]].map(([t,c])=>`
+      <div style="border-radius:9px;padding:14px 16px;background:rgba(0,0,0,.025);border-left:3px solid ${c}">
+        <p style="font-size:12px;color:var(--tx);line-height:1.5">${t}</p>
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:16px;padding:12px 16px;background:var(--purplebg);border-radius:9px;border:1px solid rgba(30,64,175,.14)">
+      <p style="font-size:12px;color:var(--purple);font-weight:500">UX/UI no es estética. Es eficiencia + negocio.</p>
+    </div>
+  </div>`
+},
+{tag:'Qué hacemos',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Rol del área</div>
+    <div class="slide-title">¿Qué hace hoy el área UX/UI?</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:18px">Rol transversal que impacta en producto, negocio y tecnología</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${[['Diseño de flujos',C.p,'Flujos end-to-end, fricciones, validación'],['Interfaces escalables',C.t,'Design System, responsive, accesibilidad'],['Definición de producto',C.b,'Discovery, MVP, historias de usuario'],['Documentación & Handoff',C.a,'Entrega Figma, reduce ambigüedad con devs'],['Análisis de comportamiento',C.ok,'Rage clicks, dead clicks, abandono'],].map(([t,c,d])=>`
+        <div style="background:rgba(0,0,0,.025);border-radius:9px;padding:11px 12px">
+          <div style="width:22px;height:22px;border-radius:6px;background:${c}14;margin-bottom:7px;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;border-radius:99px;background:${c}"></div></div>
+          <p style="font-size:11px;font-weight:500;color:var(--tx);margin-bottom:2px">${t}</p>
+          <p style="font-size:10px;color:var(--txm);line-height:1.4">${d}</p>
+        </div>`).join('')}
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Distribución del trabajo</div>
+        <div style="position:relative;height:170px;margin-bottom:12px"><canvas id="slideDonut"></canvas></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${[['#93c5fd','Suite Gonnectia','34%'],['#5eead4','Operativo / QA','20%'],['#fcd34d','LDC','24%'],['#fca5a5','AI & FigmaMake','12%'],['#86efac','PreVenta & MKT','10%']].map(([col,label,pct])=>`
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px">
+            <span style="width:9px;height:9px;border-radius:2px;background:${col};flex-shrink:0"></span>
+            <span style="flex:1;color:var(--txm)">${label}</span>
+            <span style="font-weight:600;color:var(--tx)">${pct}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+`
+},
+{tag:'Impacto',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Impacto real</div>
+    <div class="slide-title">¿Qué genera UX/UI en el negocio?</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:20px">Resultados medibles y concretos sobre producto, operaciones y costos</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+      ${[['↓ Errores','Flujos validados antes del desarrollo eliminan bugs evitables',C.ok],['↑ Conversión','Menos fricción en flujos clave = más usuarios completando acciones',C.p],['↓ Retrabajo','Handoff claro a devs reduce correcciones post-implementación',C.t],['↑ Velocidad','Decisiones apoyadas en datos UX aceleran la ejecución',C.b]].map(([v,d,c])=>`
+      <div style="background:rgba(0,0,0,.025);border-radius:10px;padding:16px;display:flex;gap:12px">
+        <div style="font-size:22px;font-weight:700;color:${c};min-width:40px;line-height:1.1">${v}</div>
+        <div><p style="font-size:11px;color:var(--txm);line-height:1.4">${d}</p></div>
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:14px;padding:12px 16px;background:var(--amberbg);border-radius:9px;border:1px solid rgba(146,64,14,.14)">
+      <p style="font-size:12px;color:var(--amber);font-weight:500">Cada decisión UX bien tomada evita costos futuros en desarrollo y soporte.</p>
+    </div>
+  </div>`
+},
+{tag:'Desafíos',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Situación actual</div>
+    <div class="slide-title">Desafíos estructurales del área</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:16px">Oportunidades de mejora identificadas que limitan el impacto actual</p>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      ${[
+        ['UX entra tarde en algunos proyectos','Sin participación en el discovery, el impacto se reduce significativamente.'],
+        ['El impacto UX todavía no habla en números','Necesitamos construir visibilidad a partir de métricas concretas: qué mejoró, cuánto y por qué. Hoy ese relato aún no está sistematizado.'],
+        ['Métricas dispersas o poco accionables','Los datos existen pero están fragmentados entre web, landings y producto — sin una estructura que permita tomar decisiones rápidas y fundamentadas.'],
+
+        ['La capacidad del equipo no es visible para el negocio','Sin un sistema de seguimiento, las prioridades se definen por urgencia y no por impacto real. Esto afecta la calidad y el foco estratégico del área.']
+      ].map(([p,d])=>`
+      <div style="border-radius:9px;padding:10px 14px;background:var(--coralbg);border:1px solid rgba(159,18,57,.1);display:flex;gap:10px;align-items:flex-start">
+        <div style="width:5px;height:5px;border-radius:99px;background:var(--coral);flex-shrink:0;margin-top:5px"></div>
+        <div><p style="font-size:12px;font-weight:500;color:var(--tx)">${p}</p><p style="font-size:11px;color:var(--txm);margin-top:2px;line-height:1.4">${d}</p></div>
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:11px;padding:10px 14px;background:rgba(0,0,0,.025);border-radius:8px">
+      <p style="font-size:11px;color:var(--txm);font-style:italic">El potencial existe. El objetivo es sistematizarlo.</p>
+    </div>
+  </div>`
+},
+{tag:'Visión',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:52px 48px;min-height:450px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px">
+    <div class="slide-label" style="text-align:center">Hacia dónde vamos</div>
+    <div style="font-size:28px;font-weight:600;color:var(--tx);line-height:1.25">UX/UI + AI + Data Driven</div>
+    <p style="font-size:13px;color:var(--txm);max-width:440px">Evolucionar el área hacia un modelo estratégico, medible y automatizado</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:520px">
+      ${[['Decisiones basadas en datos UX',C.b],['Detección automática de fricciones',C.p],['UX como input estratégico desde el inicio',C.t],['Mejora continua medible y reportable',C.ok]].map(([t,c])=>`
+      <div style="padding:14px 16px;border-radius:9px;background:rgba(0,0,0,.025);border-left:3px solid ${c}">
+        <p style="font-size:12px;font-weight:500;color:var(--tx)">${t}</p>
+      </div>`).join('')}
+    </div>
+    <div style="padding:12px 24px;background:var(--purplebg);border-radius:10px;border:1px solid rgba(30,64,175,.14);max-width:480px">
+      <p style="font-size:13px;color:var(--purple);font-weight:500">UX/UI no es soporte. Es un acelerador de negocio.</p>
+    </div>
+  </div>`
+},
+{tag:'Iniciativas',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Qué vamos a construir</div>
+    <div class="slide-title">Iniciativas estratégicas</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:20px">5 proyectos que sistematizan el impacto del área</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${[['Dashboard de Capacity UX','Visualización de carga del equipo, priorización por impacto vs esfuerzo',C.p],['UX Agent (AI)','Insights automáticos, alertas de fricción, análisis continuo de datos UX',C.b],['Estandarización de procesos Figma + AI','Handoff claro, definición de "Hecho" UX, Design System Figma reutilizable y alineado',C.a],['Optimización de flujos','Análisis completo de producto, ajustes y actualización',C.ok]].map(([t,d,c],i)=>`
+      <div style="background:rgba(0,0,0,.025);border-radius:9px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start">
+        <div style="width:22px;height:22px;border-radius:6px;background:${c}14;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:${c};flex-shrink:0">${i+1}</div>
+        <div><p style="font-size:12px;font-weight:500;color:var(--tx)">${t}</p><p style="font-size:11px;color:var(--txm);margin-top:1px">${d}</p></div>
+      </div>`).join('')}
+    </div>
+  </div>`
+},
+{tag:'Roadmap',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Plan de ejecución</div>
+    <div class="slide-title">Roadmap a 3 meses</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:20px">Cada mes con objetivo concreto y resultado esperado</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+      ${[['Mes 1','Orden y visibilidad',C.ok,['Implementar dashboard de capacity','Definir 3 flujos críticos a medir','Crear baseline de métricas','100% tareas UX visibles']],['Mes 2','Medición y mejora',C.b,['Detectar fricciones principales Producto y MKT','Rediseñar flujos críticos','↓ 20% errores de usuario','↓ 15% abandono en flujos']],['Mes 3','Escala y automatización',C.p,['AI en producción real','Reporte mensual automatizado','30% decisiones basadas en datos','Expandir mejoras a otros módulos']]].map(([m,title,c,items])=>`
+      <div style="border-radius:10px;overflow:hidden;border:1px solid var(--bd)">
+        <div style="background:${c}10;border-bottom:1px solid ${c}20;padding:12px 14px">
+          <div style="font-size:10px;font-weight:600;color:${c};text-transform:uppercase;letter-spacing:.07em">${m}</div>
+          <div style="font-size:13px;font-weight:500;color:var(--tx);margin-top:2px">${title}</div>
+        </div>
+        <div style="padding:10px 14px;background:var(--bgc)">
+          ${items.map(it=>`<div style="display:flex;gap:7px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.04)"><div style="width:4px;height:4px;border-radius:99px;background:${c};flex-shrink:0;margin-top:5px"></div><p style="font-size:11px;color:var(--txm);line-height:1.4">${it}</p></div>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`
+},
+
+{tag:'KPIs',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Métricas de impacto</div>
+    <div class="slide-title">KPIs — cómo mediremos Producto y Landings</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:20px">Tres dimensiones de medición alineadas con objetivos de negocio</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+      ${[['Producto',C.p,['Tasa de finalización de flujos (%)','Tiempo promedio por tarea','Error rate por pantalla','Flujos incompletos']],['Usuario',C.t,['Rage clicks','Dead clicks','Tasa de abandono','Comportamiento en flujos']],['Negocio',C.b,['Conversión en flujos clave','Reducción de retrabajo dev','Tiempo de implementación','Ahorro en soporte']]].map(([cat,c,items])=>`
+      <div style="border-radius:10px;overflow:hidden;border:1px solid ${c}20">
+        <div style="background:${c}10;padding:11px 14px;border-bottom:1px solid ${c}18"><div style="font-size:11px;font-weight:600;color:${c}">${cat}</div></div>
+        <div style="padding:10px 14px;background:var(--bgc)">
+          ${items.map(it=>`<div style="display:flex;gap:7px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.04)"><div style="width:4px;height:4px;border-radius:99px;background:${c};flex-shrink:0;margin-top:5px"></div><p style="font-size:11px;color:var(--txm);line-height:1.4">${it}</p></div>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`
+},
+{tag:'Equipo',render:()=>`
+  <div style="background:var(--bgc);border:1px solid var(--bd);border-radius:14px;padding:38px 42px;min-height:450px">
+    <div class="slide-label">Estructura del equipo</div>
+    <div class="slide-title">Quiénes somos y cómo trabajamos</div>
+    <p style="font-size:12px;color:var(--txm);margin-bottom:20px">Un equipo de 2 personas con cobertura estratégica y operativa completa</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      ${[['F','Fer','UX/UI Lead AI',C.p,['Estrategia, visión y arquitectura','Nuevos flujos B2B y dirección de producto','FigmaMake + Claude: demos y automatización','GAP analysis y entrevistas con usuarios','PreVenta y landings estratégicas','Benchmark y GOIAR branding']],['M','Marci','Senior UX/UI AI',C.t,['Ejecución y diseño de pantallas','BackOffice en FigmaMake','LDC: operativo, QA y wireframes','Design System y benchmark','MKT: landings y métricas','GOIAR: RRSS y assets']]].map(([av,name,role,c,items])=>`
+      <div style="background:rgba(0,0,0,.025);border-radius:11px;padding:16px">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+          <div style="width:38px;height:38px;border-radius:99px;background:${c}15;color:${c};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">${av}</div>
+          <div><div style="font-size:13px;font-weight:500;color:var(--tx)">${name}</div><div style="font-size:10px;color:${c}">${role}</div></div>
+        </div>
+        ${items.map(it=>`<div style="display:flex;gap:7px;padding:3px 0;border-bottom:1px solid rgba(0,0,0,.04)"><div style="width:4px;height:4px;border-radius:99px;background:${c};flex-shrink:0;margin-top:5px"></div><p style="font-size:11px;color:var(--txm)">${it}</p></div>`).join('')}
+      </div>`).join('')}
+    </div>
+    <div style="padding:10px 14px;background:rgba(0,0,0,.025);border-radius:9px;text-align:center">
+      <p style="font-size:11px;color:var(--txm)">Próximo paso: escalar capacidad según demanda → UX Research / UI especializado / Ops</p>
+    </div>
+  </div>`
+},
+{tag:'Cierre',render:()=>`
+  <div style="min-height:450px;background:var(--bgc);border:1px solid var(--bd);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 48px;gap:20px">
+    <div class="slide-label" style="text-align:center">Mensaje para Gerencia</div>
+    <h2 style="font-size:28px;font-weight:600;color:var(--tx);line-height:1.25;max-width:460px">UX no es diseño.<br>Es negocio.</h2>
+    <p style="font-size:13px;color:var(--txm);max-width:400px">Invertir en UX significa resultados concretos, medibles y sostenibles</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:460px">
+      ${[['Menos errores',C.ok],['Más eficiencia',C.b],['Más conversión',C.p],['Mejor producto',C.t]].map(([t,c])=>`
+      <div style="padding:14px;border-radius:9px;background:${c}09;border:1px solid ${c}18">
+        <p style="font-size:13px;font-weight:500;color:${c}">${t}</p>
+      </div>`).join('')}
+    </div>
+    <div style="padding:14px 28px;background:var(--purplebg);border-radius:11px;border:1px solid rgba(30,64,175,.14);max-width:460px">
+      <p style="font-size:13px;color:var(--purple);font-weight:500;line-height:1.55">"Invertir en UX es reducir costos, aumentar eficiencia y mejorar resultados"</p>
+    </div>
+  </div>`
+},
+];
+
+let curSlide=0;
+
+function initSlideDonut(){
+  var el=document.getElementById('slideDonut');
+  if(!el||el._chart)return;
+  el._chart=true;
+  new Chart(el,{type:'doughnut',data:{labels:['Suite Gonnectia','Operativo / QA','LDC','AI & FigmaMake','PreVenta & MKT'],datasets:[{data:[34,20,24,12,10],backgroundColor:['#93c5fd','#5eead4','#fcd34d','#fca5a5','#86efac'],borderWidth:2,borderColor:'#ffffff',hoverBorderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ' '+ctx.label+': '+ctx.parsed+'%';}},backgroundColor:'#fff',titleColor:'#0f0f1a',bodyColor:'#6a6a7e',borderColor:'rgba(0,0,0,0.08)',borderWidth:1,padding:10,cornerRadius:8}}}});
+}
+function renderSlide(){
+  document.getElementById('slide-wrap').innerHTML=SLIDES[curSlide].render();
+  document.getElementById('slide-num').textContent=curSlide+1;
+  setTimeout(initSlideDonut,0);
+  const dots=document.getElementById('slide-dots');
+  dots.innerHTML=SLIDES.map((_,i)=>`<div onclick="jumpSlide(${i})" title="${SLIDES[i].tag}" style="width:${i===curSlide?'20':'6'}px;height:6px;border-radius:99px;background:${i===curSlide?'var(--purple)':'var(--bd)'};cursor:pointer;transition:all .18s"></div>`).join('');
+  document.getElementById('btn-prev').style.opacity=curSlide===0?'.35':'1';
+  document.getElementById('btn-next').style.opacity=curSlide===SLIDES.length-1?'.35':'1';
+}
+function goSlide(dir){
+  curSlide=Math.max(0,Math.min(SLIDES.length-1,curSlide+dir));
+  renderSlide();
+}
+function jumpSlide(i){curSlide=i;renderSlide();}
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('pg-presentacion').classList.contains('on'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')goSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')goSlide(-1);
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+  function initChart(){
+    var el = document.getElementById('distChart');
+    if(!el) return;
+    var isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    new Chart(el, {
+      type: 'doughnut',
+      data: {
+        labels: ['Diseño Gonnectia','Operativo / QA','LDC','AI & FigmaMake','PreVenta & MKT'],
+        datasets:[{
+          data:[34,20,24,12,10],
+          backgroundColor:['#93c5fd','#5eead4','#93c5fd','#fcd34d','#86efac'],
+          borderWidth:2,
+          borderColor: isDark ? '#1a1a2e' : '#ffffff',
+          hoverBorderWidth:0
+        }]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        cutout:'68%',
+        plugins:{
+          legend:{display:false},
+          tooltip:{
+            callbacks:{
+              label: function(ctx){ return ' ' + ctx.label + ': ' + ctx.parsed + '%'; }
+            },
+            backgroundColor: isDark ? '#2a2a3e' : '#ffffff',
+            titleColor: isDark ? '#eeeef5' : '#0f0f1a',
+            bodyColor: isDark ? '#9a9ab0' : '#6a6a7e',
+            borderColor: 'rgba(0,0,0,0.08)',
+            borderWidth:1,
+            padding:10,
+            cornerRadius:8
+          }
+        }
+      }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initChart);
+  } else {
+    initChart();
+  }
+})();
+</script>
+
+</body>
+</html>
